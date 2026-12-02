@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NeuroMetrics · Neuro-PRL</title>
+<meta name="description" content="Visor sin conexión de NeuroMetrics (Neuro-PRL, Laboratorio I+D+i de Elecnor Dirección Sur) para la tablet.">
+<meta name="theme-color" content="#003E87">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon_192.png">
+<link rel="apple-touch-icon" href="icons/icon_180.png">
+<link rel="stylesheet" href="visor.css">
+</head>
+<body>
+<div id="nm-root"></div>
+
+<section class="nm-screen" id="nm-welcome" hidden>
+  <div class="nm-card">
+    <div class="nm-brand"><img src="icons/icon_192.png" alt=""><div><b>NeuroMetrics</b><span>Neuro-PRL · Laboratorio I+D+i · Elecnor</span></div></div>
+    <h1>El análisis de los estudios, en la tablet y sin el PC</h1>
+    <p>Este visor guarda dentro de la tablet las sesiones analizadas y los vídeos de los estudios. Una vez importado el paquete, funciona sin conexión y sin tener NeuroMetrics abierto en el ordenador.</p>
+    <ol class="nm-steps">
+      <li><span>En el PC, haz doble clic en <code>exportar_tablet.bat</code> (carpeta del proyecto). Deja el paquete en <code>exports\tablet</code>.</span></li>
+      <li><span>Copia ese <code>.zip</code> a la tablet: por cable USB, OneDrive o Google Drive.</span></li>
+      <li><span>Pulsa «Importar paquete» y elige el <code>.zip</code>. Solo hace falta repetirlo cuando haya sesiones nuevas.</span></li>
+    </ol>
+    <div class="nm-actions"><button type="button" class="nm-primary" data-nm-pick>Importar paquete</button></div>
+    <p class="nm-note">Consejo: en Chrome, menú ⋮ → «Instalar aplicación» (o «Añadir a pantalla de inicio») para abrirlo con su icono, a pantalla completa.</p>
+  </div>
+</section>
+
+<section class="nm-screen" id="nm-import" hidden>
+  <div class="nm-card" role="status" aria-live="polite">
+    <div class="nm-brand"><img src="icons/icon_192.png" alt=""><div><b>Importando el paquete</b><span>No cierres la app hasta que termine</span></div></div>
+    <div class="nm-progress"><span id="nm-prog-bar"></span></div>
+    <div class="nm-progress-txt" id="nm-prog-txt"></div>
+  </div>
+</section>
+
+<div class="nm-sheet" id="nm-sheet" hidden>
+  <div class="nm-card" role="dialog" aria-modal="true" aria-labelledby="nm-sheet-title">
+    <h2 id="nm-sheet-title">Paquete en la tablet</h2>
+    <div id="nm-sheet-body"></div>
+    <div class="nm-actions">
+      <button type="button" class="nm-primary" data-nm-pick>Importar paquete nuevo</button>
+      <button type="button" class="nm-secondary" id="nm-sheet-close">Cerrar</button>
+      <button type="button" class="nm-danger" id="nm-wipe">Borrar todo de la tablet</button>
+    </div>
+    <p class="nm-note" id="nm-sheet-ver"></p>
+  </div>
+</div>
+
+<div class="nm-loading" id="nm-loading" hidden>Abriendo la sesión…</div>
+<div class="nm-toast" id="nm-toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="nm-file" accept=".zip,application/zip,application/x-zip-compressed,application/octet-stream" hidden>
+
+<script src="plotly.min.js" defer></script>
+<script src="visor.js" defer></script>
+</body>
+</html>

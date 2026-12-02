@@ -1,0 +1,16 @@
+{
+  "name": "NeuroMetrics · Neuro-PRL",
+  "short_name": "NeuroMetrics",
+  "description": "Visor sin conexión del análisis neuroergonómico de NeuroMetrics (Laboratorio I+D+i, Elecnor Dirección Sur).",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F2F5F9",
+  "theme_color": "#003E87",
+  "icons": [
+    { "src": "icons/icon_192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
